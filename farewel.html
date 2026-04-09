@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Wall | RMX26</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfb;
+            background-image: radial-gradient(#e5e7eb 0.7px, transparent 0.7px);
+            background-size: 40px 40px;
+            color: #1a1a1a;
+        }
+        h1 { font-family: 'Playfair Display', serif; }
+        
+        /* Masonry Layout */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+            padding: 1.5rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        
+        .memory-card {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .img-wrap {
+            border-radius: 1.25rem;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.4s ease;
+        }
+        
+        .img-wrap:hover {
+            transform: scale(1.015);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .decorative-line {
+            width: 60px;
+            height: 1px;
+            background: #e5e7eb;
+            margin: 2rem auto;
+        }
+    </style>
+</head>
+<body class="pb-24">
+
+    <header class="text-center pt-24 pb-16 px-4">
+        <h1 class="text-7xl md:text-9xl text-gray-900 tracking-tighter mb-4">Memory Wall</h1>
+        <div class="text-xl md:text-2xl font-light text-gray-400 tracking-[0.6em] uppercase">RMX26</div>
+        <div class="decorative-line"></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto">
+        <div class="masonry-grid" id="wall">
+            <!-- Images are injected here via the list below -->
+        </div>
+    </main>
+
+    <footer class="text-center py-20">
+        <p class="text-[10px] font-bold tracking-[0.4em] text-gray-300 uppercase">Class of RMX26 • Forever Stored</p>
+    </footer>
+
+    <script>
+        // Using the hosted links you provided to ensure visibility for everyone
+        const memoryFiles = [
+            "https://i.postimg.cc/vTQMSFw0/IMG-20260406-WA0030.jpg",
+            "https://i.postimg.cc/90J268cn/Screenshot-20260409-160500-Instagram.jpg",
+            "https://i.postimg.cc/T1Cxz7TB/Screenshot-20260409-160553-Instagram.jpg",
+            "https://i.postimg.cc/XqV3DS0W/Screenshot-20260409-160657-Instagram.jpg",
+            "https://i.postimg.cc/L5NScCmr/Video-Capture-20260409-161144.jpg",
+            "https://i.postimg.cc/NFpt3Jgt/Video-Capture-20260409-161152.jpg",
+            "https://i.postimg.cc/rsQTBn8M/Video-Capture-20260409-163501.jpg",
+            "https://i.postimg.cc/0jcvTW89/IMG-20260406-WA0004.jpg",
+            "https://i.postimg.cc/FzDvMW9s/IMG-20260406-WA0010.jpg",
+            "https://i.postimg.cc/KcNm3ztr/IMG-20260406-WA0029.jpg",
+            "https://i.postimg.cc/Pf4dvx1Q/IMG-20260406-WA0027.jpg",
+            "https://i.postimg.cc/3NnhsSKv/IMG-20260406-WA0026.jpg",
+            "https://i.postimg.cc/FzDvMW9f/IMG-20260406-WA0025.jpg",
+            "https://i.postimg.cc/hvpnkySz/IMG-20260406-WA0024.jpg",
+            "https://i.postimg.cc/0jcvTW8z/IMG-20260406-WA0022.jpg",
+            "https://i.postimg.cc/XqQWRHVq/IMG-20260406-WA0012.jpg"
+        ];
+
+        const wall = document.getElementById('wall');
+
+        memoryFiles.forEach((file, index) => {
+            const card = document.createElement('div');
+            card.className = 'memory-card';
+            card.style.animationDelay = `${index * 0.1}s`;
+            
+            card.innerHTML = `
+                <div class="img-wrap">
+                    <img src="${file}" alt="RMX26 Memory" loading="lazy" onerror="this.src='https://via.placeholder.com/400x500?text=Memory+Loading...'">
+                </div>
+            `;
+            wall.appendChild(card);
+        });
+    </script>
+</body>
+</html>
